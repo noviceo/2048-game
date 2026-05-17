@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="classic">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="description" content="2048 game — Classic puzzle game with multiple color themes" />
+  <meta name="theme-color" content="#faf8ef" />
+
+  <!-- Open Graph for GitHub Pages sharing -->
+  <meta property="og:title" content="2048 Game" />
+  <meta property="og:description" content="Classic 2048 puzzle with 4 color themes" />
+  <meta property="og:type" content="website" />
+
+  <title>2048</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Preconnect for Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- ── TOP BAR ── -->
+    <header class="header">
+      <div class="header-title-group">
+        <h1 class="game-title">2048</h1>
+        <p class="game-tagline">Merge tiles. Reach <strong>2048</strong>.</p>
+      </div>
+
+      <div class="score-cluster">
+        <div class="score-box" id="score-box">
+          <span class="score-label">SCORE</span>
+          <span class="score-value" id="current-score">0</span>
+        </div>
+        <div class="score-box" id="best-box">
+          <span class="score-label">BEST</span>
+          <span class="score-value" id="best-score">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── CONTROLS BAR ── -->
+    <nav class="controls-bar" aria-label="Game controls">
+
+      <!-- Theme picker -->
+      <div class="theme-picker" role="group" aria-label="Color theme">
+        <button class="theme-btn active" data-theme="classic"   aria-pressed="true"  title="Classic">Classic</button>
+        <button class="theme-btn"        data-theme="dark"      aria-pressed="false" title="Dark Mode">Dark</button>
+        <button class="theme-btn"        data-theme="pastel"    aria-pressed="false" title="Pastel">Pastel</button>
+        <button class="theme-btn"        data-theme="neon"      aria-pressed="false" title="Retro Neon">Neon</button>
+      </div>
+
+      <!-- New Game button -->
+      <button class="btn-new-game" id="btn-new-game" aria-label="New game">New Game</button>
+    </nav>
+
+    <!-- ── GAME BOARD ── -->
+    <main class="board-wrapper" aria-label="2048 game board">
+      <!-- Background grid cells (static) -->
+      <div class="grid-background" aria-hidden="true">
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+        <div class="grid-cell"></div>
+      </div>
+
+      <!-- Tiles are injected here by JS -->
+      <div class="tile-container" id="tile-container" aria-live="polite" aria-atomic="true"></div>
+    </main>
+
+    <!-- ── HOW TO PLAY ── -->
+    <footer class="how-to-play">
+      <p>
+        <kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> &nbsp;or swipe to move tiles.
+        Combine matching tiles to reach <strong>2048</strong>!
+      </p>
+    </footer>
+
+  </div><!-- /.app-wrapper -->
+
+
+  <!-- ── MODAL OVERLAY ── -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-heading" hidden>
+    <div class="modal-card" id="modal-card">
+      <h2 class="modal-heading" id="modal-heading"></h2>
+      <p  class="modal-body"    id="modal-body"></p>
+      <div class="modal-actions">
+        <button class="btn-modal-primary"   id="btn-modal-primary"></button>
+        <button class="btn-modal-secondary" id="btn-modal-secondary" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCORE POP ── (floating +N animation) -->
+  <div class="score-pop" id="score-pop" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
